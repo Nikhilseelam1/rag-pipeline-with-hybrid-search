@@ -1,0 +1,15 @@
+Incident Response Runbook
+
+When a page fires, the on-call engineer should acknowledge it in PagerDuty within 5 minutes. Acknowledging does not mean you have to have a fix ready, it just signals you're looking at it.
+
+Start by checking the api-health Grafana dashboard to see whether the error rate spike is isolated to one endpoint or system-wide. If it's system-wide, check whether a deploy went out in the last 30 minutes — most incidents trace back to a recent change. You can see recent deploys in the #deploys Slack channel or by running deploy-cli history --env production.
+
+If a recent deploy is the likely cause, the fastest path to resolution is almost always a rollback rather than trying to hotfix forward. Use deploy-cli rollback --env production --service api as described in the deployment guide. Rollbacks typically resolve the issue within two minutes of running.
+
+If there was no recent deploy, check dependency health next: the database connection pool, the cache layer, and any third-party APIs the service calls. A common failure mode is the database connection pool being exhausted, which shows up as request timeouts rather than clean errors. The MAX_DB_CONNECTIONS setting controls pool size and can be bumped in an emergency, though that requires a redeploy so it's not an instant fix.
+
+Once the immediate issue is mitigated, open an incident channel named #incident-YYYY-MM-DD-shortname and post a timeline as you go: when the alert fired, when you acknowledged, what you checked, and what action resolved it. This timeline becomes the basis of the postmortem.
+
+Postmortems are blameless. The goal is to understand what happened and what would prevent it next time, not to assign fault. Every incident above a certain severity threshold requires a written postmortem within 3 business days, reviewed by the team lead before being shared more broadly.
+
+Severity levels are defined as follows. Severity 1 means full outage or data loss risk, requires immediate all-hands response. Severity 2 means significant degradation affecting a subset of users, requires on-call plus one additional engineer. Severity 3 means minor degradation or an issue affecting internal tools only, handled by on-call alone during business hours.

@@ -1,0 +1,98 @@
+[
+  {
+    "question": "How do I roll back a bad production deployment?",
+    "expected_answer": "Run deploy-cli rollback --env production --service api. It reverts to the last known-good image tag and usually completes in under 90 seconds since it just repoints the ECS task definition.",
+    "expected_source": "data\\raw\\deployment-guide.md",
+    "type": "lookup"
+  },
+  {
+    "question": "What port does the local dev server run on?",
+    "expected_answer": "Port 4000, not 3000 - the frontend proxy assumes this.",
+    "expected_source": "data\\raw\\onboarding-guide.md",
+    "type": "lookup"
+  },
+  {
+    "question": "What's the default rate limit for an API key?",
+    "expected_answer": "100 requests per minute and 10,000 requests per day, enforced per key.",
+    "expected_source": "data\\raw\\api-rate-limits.html",
+    "type": "lookup"
+  },
+  {
+    "question": "What environment variable controls the database connection pool size?",
+    "expected_answer": "MAX_DB_CONNECTIONS, default 20.",
+    "expected_source": "data\\raw\\incident-runbook.txt",
+    "type": "lookup"
+  },
+  {
+    "question": "How long is customer data retained after account closure?",
+    "expected_answer": "30 days after account closure, then permanently deleted. Backups are purged within 90 days of the deletion request.",
+    "expected_source": "data\\raw\\security-policy.pdf",
+    "type": "lookup"
+  },
+  {
+    "question": "What HTTP status code is returned when the rate limit is exceeded, and what should the client do?",
+    "expected_answer": "429 status code with a retry_after field in the JSON body. Clients should respect that value rather than retrying immediately.",
+    "expected_source": "data\\raw\\api-rate-limits.html",
+    "type": "lookup"
+  },
+  {
+    "question": "If a production deploy causes an incident, what's the first diagnostic step and what command would confirm a recent deploy is the cause?",
+    "expected_answer": "Check the api-health Grafana dashboard for error rate spikes, then check whether a deploy went out in the last 30 minutes using deploy-cli history --env production or the #deploys Slack channel.",
+    "expected_source": "data\\raw\\incident-runbook.txt",
+    "type": "multi_hop"
+  },
+  {
+    "question": "A new engineer's local setup script fails on the Postgres step - what's the likely cause, and separately, what port should their dev server be running on once it works?",
+    "expected_answer": "The Postgres failure is almost always because Docker Desktop isn't running. Once fixed, the dev server runs on port 4000.",
+    "expected_source": "data\\raw\\onboarding-guide.md",
+    "type": "multi_hop"
+  },
+  {
+    "question": "What access tier does customer PII fall under, and how is that data encrypted at rest?",
+    "expected_answer": "Customer PII is Tier 3 data. It must be encrypted at rest using AES-256.",
+    "expected_source": "data\\raw\\security-policy.pdf",
+    "type": "multi_hop"
+  },
+  {
+    "question": "What's the company's parental leave policy?",
+    "expected_answer": null,
+    "expected_source": null,
+    "type": "unanswerable"
+  },
+  {
+    "question": "How much does the enterprise plan cost per month?",
+    "expected_answer": null,
+    "expected_source": null,
+    "type": "unanswerable"
+  },
+  {
+    "question": "Who is the current VP of Engineering?",
+    "expected_answer": null,
+    "expected_source": null,
+    "type": "unanswerable"
+  },
+  {
+    "question": "What should I do if something breaks?",
+    "expected_answer": "Ambiguous - could mean a production incident (see incident-runbook.txt: check Grafana, check recent deploys, consider rollback) or a local dev environment issue (see onboarding-guide.md: check Docker Desktop). A good answer should either ask for clarification or address the most likely interpretation while noting the ambiguity.",
+    "expected_source": null,
+    "type": "ambiguous"
+  },
+  {
+    "question": "How do I get access?",
+    "expected_answer": "Ambiguous - could mean GitHub/AWS/PagerDuty account access for a new engineer (onboarding-guide.md) or Tier 3 sensitive data access requiring manager + data owner approval (security-policy.pdf).",
+    "expected_source": null,
+    "type": "ambiguous"
+  },
+  {
+    "question": "What severity level requires an all-hands response?",
+    "expected_answer": "Severity 1 - full outage or data loss risk.",
+    "expected_source": "data\\raw\\incident-runbook.txt",
+    "type": "lookup"
+  },
+  {
+    "question": "How soon must a suspected data breach be reported to the security team?",
+    "expected_answer": "Within one hour of discovery, without attempting independent investigation first.",
+    "expected_source": "data\\raw\\security-policy.pdf",
+    "type": "lookup"
+  }
+]

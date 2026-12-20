@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+.git/
+data/chroma/
+data/bm25_corpus.pkl
+data/processed/
+.env
+docs/screenshots/
